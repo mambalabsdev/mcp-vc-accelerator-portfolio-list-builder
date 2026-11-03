@@ -195,8 +195,31 @@ const server = new McpServer({
   version: pkg.version,
 });
 
-// VC and Accelerator Portfolio List Builder (immutable actor ID chH8hrfuoqqolW06m). Every buyer facing input of the actor is exposed. The actor takes numbers and booleans as strings, so those inputs are strings here too.
-const bool = () => z.enum(["true", "false"]).optional();
+// VC and Accelerator Portfolio List Builder (immutable actor ID chH8hrfuoqqolW06m). Every buyer facing input of the actor is exposed.
+//
+// The actor types its number and yes or no inputs as text and parses them
+// itself; the platform refuses a plain number or boolean for a text field with
+// HTTP 400 before the run starts. An agent naturally sends 25 or true, so these
+// options accept either form here and asText() turns the value into the string
+// the actor expects before the run is started.
+const num = () => z.union([z.number(), z.string()]).optional();
+const bool = () => z.union([z.boolean(), z.enum(["true", "false"])]).optional();
+const TEXT_INPUTS = [
+  "max_companies_per_source",
+  "open_company_pages",
+  "max_detail_pages",
+  "yc_company_pages",
+  "only_new",
+  "max_charge_usd",
+] as const;
+
+function asText(input: Record<string, unknown>): Record<string, unknown> {
+  const out = { ...input };
+  for (const key of TEXT_INPUTS) {
+    if (out[key] !== undefined) out[key] = String(out[key]);
+  }
+  return out;
+}
 server.registerTool(
   "build_portfolio_list",
   {
@@ -229,23 +252,22 @@ server.registerTool(
       yc_query: z.string()
         .optional()
         .describe("Y Combinator only. Words to search the directory for."),
-      max_companies_per_source: z.string().optional().describe("Company rows per source, up to 10000. Each company row with a domain is billed. Default 500."),
+      max_companies_per_source: num().describe("Number or text. Company rows per source, up to 10000. Each company row with a domain is billed. Default 500."),
       open_company_pages: bool().describe("Open per company pages when a portfolio page links only to them. Default true."),
-      max_detail_pages: z.string().optional().describe("Company pages opened per source, up to 1000. Default 200."),
+      max_detail_pages: num().describe("Number or text. Company pages opened per source, up to 1000. Default 200."),
       yc_company_pages: bool().describe("Y Combinator only. true opens each company's YC page (one page per company, up to max_detail_pages) to read founder names, founder LinkedIn links, and the open role count. Needs open_company_pages true. Default false."),
       only_new: bool().describe("Skip companies an earlier run returned for the same source (free). Default false."),
       state_key: z.string()
         .optional()
         .describe("Optional name for the only new companies memory."),
-      max_charge_usd: z.string()
-        .optional()
-        .describe("Optional. The run stops before a charge that would pass this amount."),
+      max_charge_usd: num()
+        .describe("Optional. Number or text, in USD. The run stops before a charge that would pass this amount."),
       proxy_mode: z.enum(["auto", "direct"])
         .optional()
         .describe("auto reads a site that refuses a direct request through the Apify proxy; direct never uses a proxy. A reliability setting; it does not change the price. Default auto."),
     },
   },
-  async (args) => runActor("chH8hrfuoqqolW06m", "VC and Accelerator Portfolio List Builder", compact(args as Record<string, unknown>)),
+  async (args) => runActor("chH8hrfuoqqolW06m", "VC and Accelerator Portfolio List Builder", asText(compact(args as Record<string, unknown>))),
 );
 
 const transport = new StdioServerTransport();

@@ -228,7 +228,7 @@ server.registerTool(
       "Build a list of the companies a venture capital firm or accelerator backs. Give investor or accelerator names (Y Combinator, a16z, Sequoia, Accel, Index Ventures, Founders Fund, Greylock, Lightspeed, Khosla, First Round, Techstars, Antler) or any portfolio page URL. Returns one flat row per portfolio company (name, domain, website, description, and stage, batch, or status where the source gives it) plus one free summary row per source saying how it was read or why it returned nothing. Y Combinator is filterable by batch, industry, region, status, and search words. Pages are read from the investor's own site and robots.txt is obeyed. A run that does not succeed is returned as an error with its run ID. Read-only; requires an APIFY_TOKEN and is billed per company row with a domain.",
     annotations: {
       title: "Build a portfolio company list",
-      readOnlyHint: true,
+      readOnlyHint: false,
       destructiveHint: false,
       idempotentHint: true,
       openWorldHint: true,

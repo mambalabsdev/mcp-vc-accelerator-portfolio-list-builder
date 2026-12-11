@@ -6,6 +6,8 @@
 
 An MCP server for the Mamba Labs VC and Accelerator Portfolio List Builder actor on Apify. Give it investors or accelerators by name, or portfolio page URLs, and get one row per portfolio company with its name, domain, website, description, and stage, batch, or status where the source gives it.
 
+![VC and Accelerator Portfolio List Builder output sample](docs/screenshots/vc-accelerator-portfolio-list-builder.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)

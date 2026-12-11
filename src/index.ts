@@ -210,6 +210,7 @@ const TEXT_INPUTS = [
   "max_detail_pages",
   "yc_company_pages",
   "only_new",
+  "check_careers_pages",
   "max_charge_usd",
 ] as const;
 
@@ -256,6 +257,7 @@ server.registerTool(
       open_company_pages: bool().describe("Open per company pages when a portfolio page links only to them. Default true."),
       max_detail_pages: num().describe("Number or text. Company pages opened per source, up to 1000. Default 200."),
       yc_company_pages: bool().describe("Y Combinator only. true opens each company's YC page (one page per company, up to max_detail_pages) to read founder names, founder LinkedIn links, and the open role count. Needs open_company_pages true. Default false."),
+      check_careers_pages: bool().describe("Read each returned company's home page once for a careers or job board link, filling careers_url and careers_page_found. Up to max_detail_pages per run, free. Default false."),
       only_new: bool().describe("Skip companies an earlier run returned for the same source (free). Default false."),
       state_key: z.string()
         .optional()

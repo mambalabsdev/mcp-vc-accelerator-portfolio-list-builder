@@ -88,6 +88,7 @@ Every buyer facing input of the actor. Omitted inputs take the actor's own defau
 | `open_company_pages` | boolean or string | no | true or false, or "true" or "false". Open per company pages when needed. Default true. |
 | `max_detail_pages` | number or string | no | Company pages opened per source, up to 1000. Default 200. |
 | `yc_company_pages` | boolean or string | no | true or false, or "true" or "false". Y Combinator only: open each company's YC page for founder names, founder LinkedIn links, and the open role count. Needs `open_company_pages` true. Default false. |
+| `check_careers_pages` | boolean or string | no | true or false, or "true" or "false". Read each returned company's home page once for a careers link (careers_url, careers_page_found). Default false. |
 | `only_new` | boolean or string | no | true or false, or "true" or "false". Skip companies an earlier run returned. Default false. |
 | `state_key` | string | no | Name for the only new companies memory. |
 | `max_charge_usd` | number or string | no | Optional cost cap for the run, in USD. |
